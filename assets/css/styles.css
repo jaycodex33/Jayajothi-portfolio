@@ -312,7 +312,7 @@ button, input, textarea {
   font-weight: var(--font-bold);
   font-size: 1.35rem;
   color: var(--text-main);
-  margin-left: -10px;
+  margin-left: 0;
 }
 
 .logo__brand {
@@ -331,16 +331,16 @@ button, input, textarea {
 }
 
 .logo__img {
-  height: 56px;
+  height: 62px;
   width: auto;
   display: block;
   object-fit: contain;
-  transform: scale(1.35) translateX(-12px);
+  transform: scale(1.5) translateX(4px);
   transform-origin: left center;
 }
 
 .logo__img--footer {
-  height: 64px;
+  height: 72px;
 }
 
 .nav__list {
@@ -2479,43 +2479,55 @@ body.light-theme .bar-item__track {
   }
 }
 
-.home__portrait-mobile {
-  display: none;
-}
-
-/* Mobile / tablet: show a standard HTML portrait first so it always renders */
-@media screen and (max-width: 1151px) {
-  .home__container {
-    row-gap: 1.5rem;
-  }
-
+/* Mobile / tablet / touch devices: hide hero image and circular decorations, remove empty hero gap */
+@media screen and (max-width: 1151px), (pointer: coarse) and (hover: none) {
   .home__visual {
-    order: -1;
-    justify-content: center;
-    align-items: center;
-    align-self: center;
-    margin: 0 auto;
-  }
-
-  .home__blob-wrapper {
-    width: min(440px, 78vw);
-  }
-
-  .home__blob-wrapper .home__blob {
     display: none;
   }
 
-  .home__portrait-mobile {
-    display: block;
-    position: relative;
-    z-index: 3;
-    flex: 0 0 100%;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 25%;
-    border-radius: 48% 52% 45% 55% / 55% 45% 55% 45%;
-    box-shadow: 0 22.5px 45px rgba(0, 0, 0, 0.28);
+  .home {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-top: calc(var(--header-height) + 1rem);
+    padding-bottom: 1.5rem;
+    justify-content: flex-start;
+  }
+
+  .home__container,
+  .home__data {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .home__badge {
+    align-self: flex-start;
+  }
+}
+
+/* Phones: scale down the 150%-scaled root font size so pages fit the screen */
+@media screen and (max-width: 600px), (pointer: coarse) and (hover: none) {
+  html {
+    font-size: 20px;
+  }
+
+  .logo__img {
+    height: 50px;
+  }
+
+  .logo__img--footer {
+    height: 56px;
+  }
+}
+
+@media screen and (min-width: 601px) and (max-width: 1151px) {
+  html {
+    font-size: 22px;
+  }
+
+  .logo__img {
+    height: 56px;
   }
 }
 
