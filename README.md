@@ -1,6 +1,7 @@
 # Portfolio Responsive Complete
 
-![Portfolio Preview](assets/img/frontpage.png)
+
+[Portfolio Preview](assets/img/homepage.png.png)
 
 ### Portfolio Responsive Complete
 
