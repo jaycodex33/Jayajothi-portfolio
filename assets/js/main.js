@@ -327,13 +327,8 @@ if (canvas) {
             const radius = particles[i].baseRadius * p.scale;
 
             ctx.fillStyle = isDark
-<<<<<<< HEAD
                 ? `rgba(241, 178, 74, ${alpha * 0.85})`
                 : `rgba(77, 119, 78, ${alpha * 0.65})`;
-=======
-                ? `rgba(99, 102, 241, ${alpha * 0.85})`
-                : `rgba(79, 70, 229, ${alpha * 0.65})`;
->>>>>>> 8be3269a87bc542afa07114d84bdbfd16e03b84b
             
             ctx.beginPath();
             ctx.arc(p.x, p.y, Math.max(0.5, radius), 0, Math.PI * 2);
@@ -341,11 +336,7 @@ if (canvas) {
 
             // Glow for closer particles
             if (p.scale > 0.8) {
-<<<<<<< HEAD
                 ctx.fillStyle = `rgba(157, 200, 141, ${alpha * 0.4})`;
-=======
-                ctx.fillStyle = `rgba(34, 211, 238, ${alpha * 0.4})`;
->>>>>>> 8be3269a87bc542afa07114d84bdbfd16e03b84b
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, Math.max(1, radius * 1.8), 0, Math.PI * 2);
                 ctx.fill();
@@ -362,13 +353,8 @@ if (canvas) {
                 if (dist < 172.5) {
                     const depthAlpha = (1 - dist / 172.5) * 0.28 * Math.min(projected[i].scale, projected[j].scale);
                     ctx.strokeStyle = isDark
-<<<<<<< HEAD
                         ? `rgba(157, 200, 141, ${depthAlpha * 1.2})`
                         : `rgba(77, 119, 78, ${depthAlpha * 0.9})`;
-=======
-                        ? `rgba(34, 211, 238, ${depthAlpha * 1.2})`
-                        : `rgba(79, 70, 229, ${depthAlpha * 0.9})`;
->>>>>>> 8be3269a87bc542afa07114d84bdbfd16e03b84b
                     ctx.lineWidth = 1.5;
                     ctx.beginPath();
                     ctx.moveTo(projected[i].x, projected[i].y);
@@ -390,11 +376,7 @@ function showToast(message, icon = 'bx-check-circle') {
 
     const toast = document.createElement('div');
     toast.className = 'toast';
-<<<<<<< HEAD
     toast.innerHTML = `<i class='bx ${icon}' style="font-size: 1.25rem; color: #9DC88D;"></i><span>${message}</span>`;
-=======
-    toast.innerHTML = `<i class='bx ${icon}' style="font-size: 1.25rem; color: #10b981;"></i><span>${message}</span>`;
->>>>>>> 8be3269a87bc542afa07114d84bdbfd16e03b84b
     
     toastContainer.appendChild(toast);
 
