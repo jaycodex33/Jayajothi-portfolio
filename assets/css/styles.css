@@ -89,7 +89,7 @@ body.dark-theme {
   --primary-hover: #f5c46a;
   --primary-glow: rgba(241, 178, 74, 0.35);
   --secondary: #9DC88D;
-  --accent-gradient: linear-gradient(135deg, #F1B24A 0%, #9DC88D 100%);
+  --accent-gradient: linear-gradient(135deg, #A8761E 0%, #9DC88D 100%);
   --accent-glow: 0 15px 45px rgba(241, 178, 74, 0.28);
 
   --header-bg: rgba(15, 52, 45, 0.92);
