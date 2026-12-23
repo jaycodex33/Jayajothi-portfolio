@@ -117,48 +117,6 @@ if (themeButton) {
     });
 }
 
-/*==================== TYPEWRITER EFFECT ====================*/
-const typingElement = document.getElementById('typing-text');
-const roles = [
-    'M.Sc. IT Student & Developer',
-    'Web & Full-Stack Enthusiast',
-    'IoT & ESP32 Innovator',
-    'Python & Software Programmer'
-];
-
-let roleIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-let typeSpeed = 100;
-
-function typeWriter() {
-    if (!typingElement) return;
-
-    const currentRole = roles[roleIndex];
-    
-    if (isDeleting) {
-        typingElement.textContent = currentRole.substring(0, charIndex - 1);
-        charIndex--;
-        typeSpeed = 45;
-    } else {
-        typingElement.textContent = currentRole.substring(0, charIndex + 1);
-        charIndex++;
-        typeSpeed = 95;
-    }
-
-    if (!isDeleting && charIndex === currentRole.length) {
-        isDeleting = true;
-        typeSpeed = 1800;
-    } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-        typeSpeed = 400;
-    }
-
-    setTimeout(typeWriter, typeSpeed);
-}
-document.addEventListener('DOMContentLoaded', typeWriter);
-
 /*==================== SKILLS CATEGORY TABS ====================*/
 const skillTabs = document.querySelectorAll('.skills__tab');
 const skillCards = document.querySelectorAll('.skill__card');
