@@ -2504,6 +2504,11 @@ body.light-theme .bar-item__track {
   .home__badge {
     align-self: flex-start;
   }
+
+  /* Keep two-line role text from shifting when the typed role changes */
+  .home__role {
+    min-height: 4.4rem;
+  }
 }
 
 /* Phones: scale down the 150%-scaled root font size so pages fit the screen */

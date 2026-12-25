@@ -438,19 +438,21 @@ const projectDetails = {
             'Integrated dynamic 3D orbital rings and 3D constellation canvas.',
             'Ensured 100% fluid mobile, tablet, and desktop responsive adaptation.'
         ],
-        tech: ['HTML5', 'CSS3 3D', 'Vanilla JavaScript', 'Canvas 3D', 'Responsive Design']
+        tech: ['HTML5', 'CSS3 3D', 'Vanilla JavaScript', 'Canvas 3D', 'Responsive Design'],
+        github: 'https://github.com/jaycodex33/Jayajothi-portfolio'
     },
     6: {
-        tag: 'M.Sc. 4th Sem • Upcoming Milestone',
-        title: 'Industry Internship & Applied Software Development',
-        problem: 'Applying academic computer science principles to production-scale software architectures requires practical industry immersion and real-world mentorship.',
-        workflow: 'Actively preparing technical fundamentals across Web Development, Python Programming, IoT, and Database Systems to contribute effectively to software engineering teams as an immediate joiner.',
+        tag: 'M.Sc. 4th Sem • Internship',
+        title: 'SUSTAIN 360 — ESG Social Platform',
+        problem: 'Organizations need a structured digital platform to manage Environmental, Social, and Governance (ESG) and social responsibility data instead of scattered manual tracking.',
+        workflow: 'Built the SUSTAIN 360 ESG Social full-stack web application during my M.Sc. 4th Semester internship: developed a FastAPI (Python) backend and a React + Vite frontend connected through REST APIs, with a production-ready Vite build.',
         insights: [
-            'Solid foundation in BCA (63%) and advanced M.Sc. IT coursework.',
-            'Proven track record of delivering 4 end-to-end academic software and IoT projects.',
-            'Passionate learner eager to write clean code, solve real-world problems, and deliver impactful solutions.'
+            'Delivered a full-stack ESG web application with React + Vite frontend and FastAPI backend.',
+            'Gained hands-on internship experience in API integration, modular project structure, and production builds.',
+            'Applied Python and modern frontend engineering to a real-world ESG and social impact use case.'
         ],
-        tech: ['Software Development', 'Python', 'Web Dev', 'IoT', 'Immediate Joiner']
+        tech: ['ESG', 'React', 'Vite', 'FastAPI', 'Python', 'Internship'],
+        github: 'https://github.com/jaycodex33/ESG---Social'
     }
 };
 
@@ -481,6 +483,17 @@ function openProjectModal(id) {
         span.textContent = t;
         techPills.appendChild(span);
     });
+
+    const githubWrap = document.getElementById('modal-project-github-wrap');
+    const githubLink = document.getElementById('modal-project-github');
+    if (githubWrap && githubLink) {
+        if (project.github) {
+            githubLink.href = project.github;
+            githubWrap.style.display = 'block';
+        } else {
+            githubWrap.style.display = 'none';
+        }
+    }
 
     projectModal.classList.add('active');
     document.body.style.overflow = 'hidden';
@@ -635,7 +648,28 @@ document.addEventListener('keydown', (e) => {
 /*==================== CONTACT FORM SUBMISSION FEEDBACK ====================*/
 const contactForm = document.getElementById('contact-form');
 if (contactForm) {
+    const contactName = document.getElementById('name');
+    const contactEmail = document.getElementById('email');
+    const contactSubject = contactForm.querySelector('input[name="_subject"]');
+
+    function updateContactSubject() {
+        if (!contactSubject) return;
+        const senderName = contactName ? contactName.value.trim() : '';
+        const senderEmail = contactEmail ? contactEmail.value.trim() : '';
+
+        if (senderName || senderEmail) {
+            const label = senderName || 'Portfolio Visitor';
+            contactSubject.value = `🚀 New Message from ${label}${senderEmail ? ` | ${senderEmail}` : ''}`;
+        } else {
+            contactSubject.value = '🚀 New Message from Portfolio Website!';
+        }
+    }
+
+    if (contactName) contactName.addEventListener('input', updateContactSubject);
+    if (contactEmail) contactEmail.addEventListener('input', updateContactSubject);
+
     contactForm.addEventListener('submit', () => {
+        updateContactSubject();
         showToast('Sending message... Thank you for reaching out!');
     });
 }
@@ -849,3 +883,48 @@ function initScrollPortraitTransfer() {
 }
 
 document.addEventListener('DOMContentLoaded', initScrollPortraitTransfer);
+
+/*==================== HERO ROLE TYPEWRITER ====================*/
+function initRoleTypewriter() {
+    const typingText = document.getElementById('typing-text');
+    if (!typingText || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const roles = ['Software Developer', 'Data Analyst', 'Full Stack Developer'];
+    let roleIndex = 0;
+    let charIndex = roles[0].length;
+    let isDeleting = true;
+
+    typingText.textContent = roles[0];
+
+    function tick() {
+        const currentRole = roles[roleIndex];
+        let delay;
+
+        if (isDeleting) {
+            charIndex--;
+            typingText.textContent = currentRole.slice(0, charIndex);
+            delay = 45;
+
+            if (charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                delay = 250;
+            }
+        } else {
+            charIndex++;
+            typingText.textContent = roles[roleIndex].slice(0, charIndex);
+            delay = 90;
+
+            if (charIndex === roles[roleIndex].length) {
+                isDeleting = true;
+                delay = 1800;
+            }
+        }
+
+        window.setTimeout(tick, delay);
+    }
+
+    window.setTimeout(tick, 2200);
+}
+
+document.addEventListener('DOMContentLoaded', initRoleTypewriter);
